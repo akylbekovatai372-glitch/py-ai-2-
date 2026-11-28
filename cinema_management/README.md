@@ -1,5 +1,5 @@
 
-# Cinema Management System
+# Cinema_Management System
 
 ## Description
 Cinema Management is a Python console application
@@ -15,7 +15,7 @@ sessions and ticket bookings.
 - Add, show, search and delete bookings.
 - Calculate the total ticket price.
 
-## Project Structure
+## Project Structre
 cinema_management/
 - main.py
 - movies.py
@@ -25,10 +25,6 @@ cinema_management/
 - README.md
 - .gitignore
 
-## Technologies
-- Python 3
-- Git
-- GitHub
 
 ## Installation
 
@@ -48,3 +44,9 @@ Run the following command:
 
     python3 main.py
 
+### Team Contributions
+
+- Atay Akylbekov — Movies,Sessions and Main Integration.
+- Aizhana — Bookings Module (development and testing).
+- Melis,Ariet - halls
+- Aktan - kelgen jok
