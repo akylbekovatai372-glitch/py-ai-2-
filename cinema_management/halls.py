@@ -1,49 +1,67 @@
 
-halls = []
+def add_hall(halls):
+    name = input("Enter hall name: ").strip()
 
+    if not name:
+        print("Hall name cannot be empty.")
+        return
 
-def add_hall():
-    name = input("Enter hall name: ")
-    capacity = int(input("Enter hall capacity: "))
+    try:
+        rows = int(input("Enter number of rows: "))
+        seats_per_row = int(input("Enter seats per row: "))
+    except ValueError:
+        print("Please enter numbers.")
+        return
+
+    if rows <= 0 or seats_per_row <= 0:
+        print("Rows and seats must be greater than zero.")
+        return
+
+    hall_id = 1
+    if halls:
+        hall_id = max(hall["id"] for hall in halls) + 1
 
     hall = {
+        "id": hall_id,
         "name": name,
-        "capacity": capacity
+        "rows": rows,
+        "seats_per_row": seats_per_row
     }
 
     halls.append(hall)
     print("Hall added successfully!")
 
 
-def show_halls():
+def show_halls(halls):
     if not halls:
         print("No halls available.")
         return
 
     print("\n=== HALL LIST ===")
 
-    for index, hall in enumerate(halls, start=1):
-        print(f"{index}. {hall['name']}")
-        print(f"   Capacity: {hall['capacity']} seats")
+    for hall in halls:
+        print("ID:", hall["id"])
+        print("Name:", hall["name"])
+        print("Rows:", hall["rows"])
+        print("Seats per row:", hall["seats_per_row"])
+        print("Total seats:", hall["rows"] * hall["seats_per_row"])
 
 
-def search_hall():
-    name = input("Enter hall name to search: ")
+def delete_hall(halls):
+    if not halls:
+        print("No halls available.")
+        return
+
+    show_halls(halls)
+
+    try:
+        hall_id = int(input("Enter hall ID to delete: "))
+    except ValueError:
+        print("Please enter a number.")
+        return
 
     for hall in halls:
-        if hall["name"].lower() == name.lower():
-            print("Hall found!")
-            print(hall)
-            return
-
-    print("Hall not found.")
-
-
-def delete_hall():
-    name = input("Enter hall name to delete: ")
-
-    for hall in halls:
-        if hall["name"].lower() == name.lower():
+        if hall["id"] == hall_id:
             halls.remove(hall)
             print("Hall deleted successfully!")
             return

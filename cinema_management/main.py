@@ -1,14 +1,18 @@
 
-from movies import add_movie, show_movies, search_movie, delete_movie
-from halls import add_hall, show_halls, search_hall, delete_hall
-from sessions import add_session, show_sessions, search_session, delete_session
-from bookings import add_booking, show_bookings, search_booking, delete_booking
+from movies import add_movie, show_movies, delete_movie
+from halls import add_hall, show_halls, delete_hall
+from sessions import add_session, show_sessions, delete_session
+from bookings import add_booking, show_bookings, cancel_booking
 
 
 def main():
+    movies = []
+    halls = []
+    sessions = []
+    bookings = []
 
     while True:
-        print("===== CINEMA MANAGEMENT =====")
+        print("\n===== CINEMA MANAGEMENT =====")
         print("1. Movies")
         print("2. Halls")
         print("3. Sessions")
@@ -18,22 +22,19 @@ def main():
         choice = input("Choose an option: ")
 
         if choice == "1":
-            print("--- MOVIES ---")
+            print("\n--- MOVIES ---")
             print("1. Add movie")
             print("2. Show movies")
-            print("3. Search movie")
-            print("4. Delete movie")
+            print("3. Delete movie")
 
             option = input("Choose: ")
 
             if option == "1":
-                add_movie()
+                add_movie(movies)
             elif option == "2":
-                show_movies()
+                show_movies(movies)
             elif option == "3":
-                search_movie()
-            elif option == "4":
-                delete_movie()
+                delete_movie(movies)
             else:
                 print("Invalid choice")
 
@@ -41,19 +42,16 @@ def main():
             print("\n--- HALLS ---")
             print("1. Add hall")
             print("2. Show halls")
-            print("3. Search hall")
-            print("4. Delete hall")
+            print("3. Delete hall")
 
             option = input("Choose: ")
 
             if option == "1":
-                add_hall()
+                add_hall(halls)
             elif option == "2":
-                show_halls()
+                show_halls(halls)
             elif option == "3":
-                search_hall()
-            elif option == "4":
-                delete_hall()
+                delete_hall(halls)
             else:
                 print("Invalid choice")
 
@@ -61,19 +59,16 @@ def main():
             print("\n--- SESSIONS ---")
             print("1. Add session")
             print("2. Show sessions")
-            print("3. Search session")
-            print("4. Delete session")
+            print("3. Delete session")
 
             option = input("Choose: ")
 
             if option == "1":
-                add_session()
+                add_session(sessions, movies, halls)
             elif option == "2":
-                show_sessions()
+                show_sessions(sessions, movies, halls)
             elif option == "3":
-                search_session()
-            elif option == "4":
-                delete_session()
+                delete_session(sessions)
             else:
                 print("Invalid choice")
 
@@ -81,19 +76,16 @@ def main():
             print("\n--- BOOKINGS ---")
             print("1. Add booking")
             print("2. Show bookings")
-            print("3. Search booking")
-            print("4. Delete booking")
+            print("3. Cancel booking")
 
             option = input("Choose: ")
 
             if option == "1":
-                add_booking()
+                add_booking(bookings, sessions, halls)
             elif option == "2":
-                show_bookings()
+                show_bookings(bookings, sessions)
             elif option == "3":
-                search_booking()
-            elif option == "4":
-                delete_booking()
+                cancel_booking(bookings)
             else:
                 print("Invalid choice")
 
