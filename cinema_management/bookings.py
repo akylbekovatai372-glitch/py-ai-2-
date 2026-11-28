@@ -3,45 +3,43 @@ bookings = []
 
 
 def add_booking():
-    customer = input("Enter customer name: ")
+    cust = input("Enter customer name: ")
     movie = input("Enter movie title: ")
     hall = input("Enter hall name: ")
     seats = int(input("Enter number of seats: "))
     price = float(input("Enter ticket price: "))
 
     booking = {
-        "customer": customer,
+        "cust": cust,
         "movie": movie,
         "hall": hall,
         "seats": seats,
-        "total_price": seats * price
+        "t_price": seats * price
     }
 
     bookings.append(booking)
     print("Booking added successfully!")
-    print(f"Total price: {booking['total_price']}")
+    print("Total price:", booking["t_price"])
 
 
 def show_bookings():
-    if not bookings:
+    if len(bookings) == 0:
         print("No bookings available.")
         return
 
-    print("\n=== BOOKING LIST ===")
-
-    for index, booking in enumerate(bookings, start=1):
-        print(f"{index}. Customer: {booking['customer']}")
-        print(f"   Movie: {booking['movie']}")
-        print(f"   Hall: {booking['hall']}")
-        print(f"   Seats: {booking['seats']}")
-        print(f"   Total: {booking['total_price']}")
+    for i, booking in enumerate(bookings, start=1):
+        print(i, booking["cust"])
+        print("Movie:", booking["movie"])
+        print("Hall:", booking["hall"])
+        print("Seats:", booking["seats"])
+        print("Total price:", booking["t_price"])
 
 
 def search_booking():
-    customer = input("Enter customer name: ")
+    cust = input("Enter customer name: ")
 
     for booking in bookings:
-        if booking["customer"].lower() == customer.lower():
+        if booking["cust"].lower() == cust.lower():
             print("Booking found!")
             print(booking)
             return
@@ -50,10 +48,10 @@ def search_booking():
 
 
 def delete_booking():
-    customer = input("Enter customer name: ")
+    cust = input("Enter customer name: ")
 
     for booking in bookings:
-        if booking["customer"].lower() == customer.lower():
+        if booking["cust"].lower() == cust.lower():
             bookings.remove(booking)
             print("Booking deleted successfully!")
             return
